@@ -14,9 +14,9 @@
 
 system:
     name: Core Banking System - v2.1
-    description: Core banking system on Ruby-on-Rails
+    description: Core banking system on Django
     blueprint:
-        name:             RubyonRails
+        name:             Django
         features:         aws,docker,terraform
                             # To see the list of available blueprint on a Harbormaster instance use command:
                             #     hm blueprint list --output pretty
@@ -33,10 +33,8 @@ system:
 
     docker:
         inUse:        true
-        username:     xxxxxx
-        password:
-        orgName:      xxxxxx
-        repository:   banking_on_rails
+        orgName:
+        repository:   banking_on_django
         tag:          latest
         host:         docker.io
 
@@ -46,12 +44,8 @@ system:
     # ------------------------------------------------------------
 
     git:
-        inUse:          true
-        name:           git_test_go
         host:           https://github.com
-        owner:          xxxxx
-        repository:     rails-test
-        password:x
+        repository:     django-test
         tag:            latest
 
     # ------------------------------------------------------------
@@ -80,17 +74,15 @@ system:
         #    platform: circlci      # options - codeship, circleci, jfrog.pipelines, jenkins, azure, aws, gitlab, bitbucket, github
 
         # ------------------------------------------------------------
-        # RubyOnRails properties
+        # Django properties
         # ------------------------------------------------------------
 
-        ruby:
-            maxThreadCount:     5
-            dbEngine:           postgres   # options - postgres, mysql, sqlLite, oracle, sqlserver, db2
-            dbName:             testDb
-            host:               localhost
-            port:               5432
-            user:               postgres
-            password:           postgres
+        django:
+            superUserId:        admin
+            superUserPassword:  letmein2
+            superUserEmail:     xxx@xxx.com
+            port:               8080
+            dbEngine:           mysql   # options - mysql, postgres, maria, sqlLite, oracle
 
         # ------------------------------------------------------------
         # AWS properties
@@ -115,7 +107,7 @@ system:
             dbEngine:          mysql   # options - mysql, mongo, postgres
             dbVersion:         # leave blank to apply vendor default
             dbPort:            3306
-            appPort:           3000
+            appPort:           8080
             provider:          aws
 
         # ------------------------------------------------------------

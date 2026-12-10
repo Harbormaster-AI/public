@@ -14,9 +14,9 @@
 
 system:
     name: Core Banking System - v2.1
-    description: Core banking system on Angular 22
+    description: Core banking system on Ruby-on-Rails
     blueprint:
-        name:             Angular-22
+        name:             RubyonRails
         features:         aws,docker,terraform
                             # To see the list of available blueprint on a Harbormaster instance use command:
                             #     hm blueprint list --output pretty
@@ -33,10 +33,8 @@ system:
 
     docker:
         inUse:        true
-        username:     xxxxxx
-        password:
         orgName:      xxxxxx
-        repository:   banking_on_angular
+        repository:   banking_on_rails
         tag:          latest
         host:         docker.io
 
@@ -46,12 +44,7 @@ system:
     # ------------------------------------------------------------
 
     git:
-        inUse:          true
-        name:           git_test_go
-        host:           https://github.com
-        owner:          xxxxx
-        repository:     angular-test
-        password:
+        repository:     rails-test
         tag:            latest
 
     # ------------------------------------------------------------
@@ -65,8 +58,8 @@ system:
         # Application parameters
         # ------------------------------------------------------------
         application:
-            name:                  bankingFrontend   # DO NOT USE SPACES, UNDERSCORES, OR HYPHENS
-            description:           Banking Frontend
+            name:                  bankingSystem        # DO NOT USE SPACES, DASHES, OR UNDERSCORES!!
+            description:           Banking System
             author:                Harbormaster Dev Team
             email:                 xxxx.xxxxxxxxx@xxxxxxxx.com
             application logo URL:  ./img/turnstone.bank.png
@@ -80,11 +73,17 @@ system:
         #    platform: circlci      # options - codeship, circleci, jfrog.pipelines, jenkins, azure, aws, gitlab, bitbucket, github
 
         # ------------------------------------------------------------
-        # Angular properties
+        # RubyOnRails properties
         # ------------------------------------------------------------
 
-        angular:
-            backendUrl: ""
+        ruby:
+            maxThreadCount:     5
+            dbEngine:           postgres   # options - postgres, mysql, sqlLite, oracle, sqlserver, db2
+            dbName:             testDb
+            host:               localhost
+            port:               5432
+            user:               postgres
+            password:           postgres
 
         # ------------------------------------------------------------
         # AWS properties
@@ -109,7 +108,7 @@ system:
             dbEngine:          mysql   # options - mysql, mongo, postgres
             dbVersion:         # leave blank to apply vendor default
             dbPort:            3306
-            appPort:           4000
+            appPort:           3000
             provider:          aws
 
         # ------------------------------------------------------------
@@ -121,5 +120,3 @@ system:
             host:
             provider:          aws         # options (k8 provider) aws, google, azure, rosa (redhat openshift) - leave blank and use host to use an existing k8 host
             serviceType:       LoadBalancer
-
-

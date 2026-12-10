@@ -12,12 +12,12 @@
 # -------------------------------------------------------------
 
 system:
-    name: Core Banking System - v1.0.0
+    name: Core Banking System - v1.90
 
-    description: Core banking system on Spring Boot 4.0 using MySQL 8
+    description: Core banking system on Spring Boot 3.5 using MySQL 8
 
     blueprint:
-        name:             Spring Boot 4.0
+        name:             Spring Boot 3.5
         features:         aws,docker,terraform
 
     model:
@@ -32,7 +32,7 @@ system:
         username:     xxxxxx
         password:
         orgName:      xxxxxx
-        repository:   banking-on-spring-boot-4-0
+        repository:   banking-on-spring-boot-3-5
         tag:          latest
         host:         docker.io
 
@@ -42,12 +42,8 @@ system:
     # ------------------------------------------------------------
 
     git:
-        inUse:          true
-        name:           git_test_spring-boot-4-0
         host:           https://github.com
-        owner:          xxxxx
         repository:     aws-deploy-test
-        password:x
         tag:            latest
 
 
@@ -67,9 +63,8 @@ system:
             description:           Banking Restful Backend
             author:                Harbormaster Dev Team
             email:                 xxxx.xxxxxxxxx@xxxxxxxx.com
-            companyName:           Turnstone National Bank
+            companyName:          Turnstone National Bank
             version:               0.0.1
-            package name:          com.globalbank
 
         # ------------------------------------------------------------
         # Spring Boot properties
@@ -77,7 +72,7 @@ system:
 
         spring:
             server-port:                8080
-            #entity-store-type:          no longer permitted...keep it empty to allow Spring boot 4.0 to determine the db driver to use...
+            entity-store-type:          mysql       # options - h2, mysql, postgres, mongodb
             entity-store-url:           jdbc:mysql://localhost:3306/banking-on-spring-boot
             database-username:          root
             database-password:

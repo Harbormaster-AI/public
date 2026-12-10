@@ -16,7 +16,7 @@ system:
     name: Core Banking System - v2.1
     description: Core banking system on Golang  using MySQL 8
     blueprint:
-        name:             Axon4-Framework-Server
+        name:             Golang
         features:         aws,docker,terraform
                             # To see the list of available blueprint on a Harbormaster instance use command:
                             #     hm blueprint list --output pretty
@@ -33,10 +33,8 @@ system:
 
     docker:
         inUse:        true
-        username:     xxxxxx
-        password:
-        orgName:      xxxxxx
-        repository:   banking-on-go-lang
+        orgName:
+        repository:   banking_on_go_lang
         tag:          latest
         host:         docker.io
 
@@ -46,12 +44,8 @@ system:
     # ------------------------------------------------------------
 
     git:
-        inUse:          true
-        name:           git_test_go
         host:           https://github.com
-        owner:          xxxxx
-        repository:     banking-core-on-axon4
-        password:
+        repository:     go-test
         tag:            latest
 
     # ------------------------------------------------------------
@@ -64,7 +58,6 @@ system:
         # ------------------------------------------------------------
         # Application parameters
         # ------------------------------------------------------------
-
         application:
             name:                  bankingBackend   # DO NOT USE SPACES, UNDERSCORES, OR HYPHENS
             description:           Banking Restful Backend
@@ -81,30 +74,18 @@ system:
             platform: circlci      # options - codeship, circleci, jfrog.pipelines, jenkins, azure, aws, gitlab, bitbucket, github
 
         # ------------------------------------------------------------
-        # Axon Framework 4.x properties
-        # ------------------------------------------------------------
-        axon-framework:
-            version:                    4.4
-            axonserver-token:
-            axonserver-context:         context1
-            axonserver-servers:         localhost
-            spring-datasource-url:      jdbc:mysql:./database;DB_CLOSE_ON_EXIT=FALSE;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
-            default-snapshot-threshold: 10
-            use-axon-server:            false
-            enable-monitoring:          true
-            enable-tracing:             true
-
-        # ------------------------------------------------------------
-        # Spring 2.5 properties
+        # Go properties
         # ------------------------------------------------------------
 
-        spring:
-            server-port:             8080
-            entity-store-type:       mysql                         # options - h2, mysql, postgres, mongodb
-            entity-store-url:        jdbc:mysql://localhost:3306/banking-on-spring-boot
-            database-username:       root
-            database-password:       letmein2
-            spring-profiles-active:
+        go:
+            appPort: 8088
+            dbType: mysql          #options: mysql,postgres,sqlite,sqlserver
+            dbUserName: root
+            dbPassword: letmein2
+            dbName: appDB
+            dbHost: 127.0.0.1
+            dbPort: 3306
+            dbArgs: charset=utf8mb4&parseTime=True&loc=Local&createDatabaseIfNotExist=true&autoReconnect=true&useSSL=false&allowPublicKeyRetrieval=true
 
         # ------------------------------------------------------------
         # AWS properties
@@ -129,7 +110,7 @@ system:
             dbEngine:          mysql   # options - mysql, mongo, postgres
             dbVersion:         # leave blank to apply vendor default
             dbPort:            3306
-            appPort:           8080
+            appPort:           8088
             provider:          aws
 
         # ------------------------------------------------------------
